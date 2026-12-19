@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f1"><meta name="referrer" content="no-referrer">
+<title>Farestep · One stop later on Hong Kong’s A25</title>
+<meta name="description" content="Watch a local fare agent check a HK$23 discrepancy. Inspect the Sentry SDK traces from 23 Hong Kong bus questions in English and Chinese.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23dc4829'/%3E%3Cpath d='M8 28V17Q8 9 16 9H28M8 20H22' stroke='white' stroke-width='4.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#132d38;font:17px/1.5 'Segoe UI Variable Text','Segoe UI',Arial,'Microsoft JhengHei',sans-serif}
+a{color:#13685e;text-underline-offset:3px}a:hover{color:#af361e}
+header{border-bottom:1px solid #d5dbd4}.wrap{width:min(1240px,90vw);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:20px}
+.logo{font-weight:790;letter-spacing:-1.25px;font-size:27px;display:flex;align-items:center;gap:10px}
+nav{display:flex;gap:24px;align-items:center;font-weight:600;font-size:15px}nav a{text-decoration:none}
+.grid{display:grid;grid-template-columns:0.83fr 1.5fr;align-items:center;gap:5%;padding:clamp(35px,5vw,74px) 0 42px}.grid>*{min-width:0}
+.kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:1.4px;font:700 13px/1.5 Consolas,monospace;color:#116e65}
+.route{background:#132d38;border-radius:6px;padding:3px 8px;color:#fff;font:bold 16px/1.4 'Segoe UI',sans-serif;letter-spacing:.3px}
+h1,h2{letter-spacing:-.064em;line-height:1.02;font-family:'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;font-weight:790;margin:0}
+h1{font-size:clamp(41px,4.7vw,68px);margin:23px 0 20px}h1 b{font-weight:inherit;color:#d73b21;white-space:nowrap}p{margin:0;color:#405960}
+.lead{max-width:43ch;font-size:clamp(16px,1.45vw,20px);line-height:1.55}
+.cta{display:inline-flex;align-items:center;gap:28px;padding:12px 20px;color:#fff;background:#c6341a;border-radius:9px;margin:26px 0 10px;font-size:17px;font-weight:650;text-decoration:none}
+.cta:hover{background:#9c2b15;color:white}.cta span{font:23px/1 Arial}
+.small{font-size:14px;color:#51686d}.film{border-radius:13px;box-shadow:0 15px 42px #17383918;outline:1px solid #d4dcd7;background:#132f3a}
+video{width:100%;aspect-ratio:16/9;display:block;background:#132f3a}
+video.demo{border-radius:12px 12px 0 0}video::cue{background-color:#102934;color:#fff}
+.captionbar{border-top:1px solid #3c5964;display:flex;align-items:center;gap:18px;background:#132f3a;color:#fff;border-radius:0 0 12px 12px;padding:10px 16px;min-height:74px}
+#words{flex:1;line-height:1.33;font-size:17px;text-wrap:balance}#cc{font:600 14px 'Segoe UI',sans-serif;cursor:pointer;background:#203f4a;color:#fff;border-radius:6px;border:1px solid #719599;padding:7px}
+@media(max-width:560px){.captionbar{display:grid;gap:6px;padding:8px 12px}#cc{justify-self:end;padding:4px;font-size:12px}#words{font-size:15px;min-height:60px}}
+
+.links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;line-height:1.45;font-size:14px;margin-top:12px}
+.links span{display:flex;gap:15px}.links a{font-weight:600}
+section{padding:32px 0 40px;border-top:1px solid #d5dbd4}h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.045em;margin-bottom:21px}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{text-decoration:none;display:flex;flex-direction:column;padding:20px 18px 16px;border-radius:12px;border:1px solid #d5dbd4;background:#fffefa;gap:10px;min-width:0}
+.card:hover{border-color:#116e65}.card strong{color:#132d38;font-size:18px;line-height:1.23;letter-spacing:-.5px}
+.card p{font-size:15px}.card i,.card small{font:600 13px/1.4 Consolas,monospace}.card small{margin-top:auto;padding-top:6px}
+footer{font-size:14px;color:#52676d;padding:16px 0 30px;border-top:1px solid #d5dbd4}footer p+p{margin-top:8px}
+@media(max-width:970px){.grid{grid-template-columns:1fr;max-width:770px;padding:30px 0;gap:26px;margin:0 auto}.lead{max-width:620px}.evidence{grid-template-columns:repeat(2,1fr)}h1 br{display:none}h1{margin:18px 0}h1 b{white-space:normal}.cta{margin:18px 0 0}.small{display:inline-block;margin:0 0 0 14px}}
+@media(max-width:610px){.top{padding:13px 0;gap:10px}.logo{font-size:22px;gap:7px}.logo svg{width:32px;height:32px}nav{font-size:13px;gap:13px}nav a:first-child{display:none}.kicker{font-size:12px}
+.grid{padding:23px 0 27px;gap:20px}h1{font-size:41px}.cta{font-size:16px;margin-top:15px;padding:10px 16px}.small{display:block;margin:8px 0 0}.evidence{grid-template-columns:1fr;gap:10px}.card{padding:15px 16px;gap:5px}.links{font-size:13px;gap:7px}#words{min-height:62px}.links span{gap:10px}section{padding:23px 0}}
+</style>
+</head><body>
+<header><div class="top wrap"><div class="logo">
+      <svg width="39" height="39" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="12" fill="#E84A2D"/>
+        <g stroke="#fffaf0" stroke-width="4.2" fill="none"><path d="M12 32V19q0-8 8-8h12M12 22h14"/></g>
+        <g fill="#fffaf0"><circle cx="12" cy="31" r="3.5"/><circle cx="31" cy="11" r="3.5"/><circle cx="25" cy="22" r="3.5"/></g>
+      </svg>Farestep
+    </div>
+<nav aria-label="Demo navigation"><a href="#traces">Sentry screenshots</a><a href="Farestep.html">Trace lab ↗</a><a href="Farestep.html#zh" lang="zh-Hant">中文回放</a></nav></div></header>
+<main class="wrap">
+<div class="grid">
+<div><div class="kicker"><span class="route">A25</span>Hong Kong · Airport bound</div>
+<h1>One stop later.<br> <b>HK$23 less?</b></h1>
+<p class="lead">Two bus stops share the name Austin Station. Watch a local AI agent lose a street name, recover it and find two different fares for the same trip.</p>
+<a class="cta" href="Farestep.html">Explore all 23 questions <span aria-hidden="true">→</span></a>
+<p class="small">Recorded runs · English / 繁體中文 · No login</p></div>
+<div><div class="film"><video class="demo" aria-label="Farestep screen recording" preload="metadata" controls playsinline poster="cover.png">
+<source src="Farestep-demo.mp4" type="video/mp4">
+<track label="繁體中文" kind="subtitles" src="data:text/vtt;base64,V0VCVlRUDQoNCjENCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDUuMTYwDQrpgbLkuIDnq5nkuIrmqZ/loLTlt7Tlo6vvvIznnJ/nmoTog73nnIEgMjMg5riv5YWD5ZeO77yfDQoNCjINCjAwOjAwOjA1LjIwMCAtLT4gMDA6MDA6MDkuMzYwDQrljp/lj6Xlr6vkuobkvZDmlabpgZPvvIzmqKHlnovljbvlj6rkv53nlZnjgIzmn6/lo6vnlLjnq5njgI3jgIINCg0KMw0KMDA6MDA6MDkuNDAwIC0tPiAwMDowMDoxMy41NjANCuacieWFqeWAi+i7iuermeespuWQiO+8jFNlbnRyeSDpoa/npLrpm7bpjK/oqqTjgIINCg0KNA0KMDA6MDA6MTMuNjAwIC0tPiAwMDowMDoxNy4wODANCuS/ruW+qeeJiOWFiOafpeermeihqOOAguaykuacieWvq+ihl+mBk+aZguWFiOiri+S5mOWuoumBuOerme+8jA0KDQo1DQowMDowMDoxNy4xMjAgLS0+IDAwOjAwOjIwLjYwMA0K6YCZ5LiA5q2l5LiN5raI6ICX5qih5Z6LIHRva2Vu44CCDQoNCjYNCjAwOjAwOjIwLjY0MCAtLT4gMDA6MDA6MjQuMDgwDQrlvp7kvZDmlabpgZPliLDmqZ/loLTkuIDomZ/lrqLpgYvlpKfmqJPvvIwNCg0KNw0KMDA6MDA6MjQuMTIwIC0tPiAwMDowMDoyNy41NjANCuaUv+W6nOaqlOahiOWIlyAxNy44MCDmuK/lhYPvvIzln47lt7TliYfliJcgNDAuODAg5riv5YWD44CCDQoNCjgNCjAwOjAwOjI3LjYwMCAtLT4gMDA6MDA6MzQuOTYwDQrlj6rmnInkuIDku73os4fmlpnpoa/npLrnlLHlu6PmnbHpgZPliLDkvZDmlabpgZPmnIPmuJvlg7nvvIzlm6DmraTkuI3mib/oq77og73nnIHpjKLjgIINCg0KOQ0KMDA6MDA6MzUuMDAwIC0tPiAwMDowMDozOC45NjANCuWcqOmAmeaineWfuua6lua4rOippueahCBTZW50cnkg6L+96Lmk5Lit77yMDQoNCjEwDQowMDowMDozOS4wMDAgLS0+IDAwOjAwOjQyLjk2MA0K5qC45YO55bel5YW36aGv56S656ysIDIxIOermeS4gOiHtO+8jOesrCAyMiDnq5nmnInlh7rlhaXjgIINCg0KMTENCjAwOjAwOjQzLjAwMCAtLT4gMDA6MDA6NDYuNjYwDQoyNjAg6Lev6bqX5pmv6YGT56uZIDE1LjEwIOa4r+WFg+OAgea3uuawtOeBo+a1t+eBmOermSA5LjQwIOa4r+WFg++8jA0KDQoxMg0KMDA6MDA6NDYuNzAwIC0tPiAwMDowMDo1MC4zNjANCuWFqeS7veizh+aWmeS4gOiHtO+8jOW3rumhjeeCuiA1LjcwIOa4r+WFg+OAgg0KDQoxMw0KMDA6MDA6NTAuNDAwIC0tPiAwMDowMDo1My44MDANCuaWsOiIiueJiOacrOWQhOi3keWFqei8qu+8jOavj+i8qiAyMyDpoYzjgIJ0b2tlbiDmuJvlsJEgNjIuMiXvvIwNCg0KMTQNCjAwOjAwOjUzLjg0MCAtLT4gMDA6MDA6NTcuMjQwDQrogJfmmYLkuK3kvY3mlbjnlLEgMS4xMSDnp5LpmY3oh7MgMzgyIOavq+enkuOAgg0KDQoxNQ0KMDA6MDA6NTcuMjgwIC0tPiAwMDowMTowMC42NDANCjkyIOasoeWft+ihjOWFseaciSA4MCDmrKHmqKHlnovoqr/nlKjjgIEyMjYg5qyh5bel5YW36Kq/55So44CBMTMsMjgwIOWAiyB0b2tlbuOAgg0KDQoxNg0KMDA6MDE6MDAuNjgwIC0tPiAwMDowMTowNC4wNDANCuelqOWDueS+huiHquWumuacn+izh+aWme+8jOWHuueZvOWJjeiri+WQkeeHn+i+puWVhueiuuiqjeOAgg0KDQo=" srclang="zh-Hant">
+<track label="English" kind="subtitles" src="data:text/vtt;base64,V0VCVlRUDQoNCjENCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDUuMTYwDQpXb3VsZCBib2FyZGluZyBvbmUgc3RvcCBsYXRlcg0Kc2F2ZSBISyQyMyBvbiB0aGUgYWlycG9ydCBidXM/DQoNCjINCjAwOjAwOjA1LjIwMCAtLT4gMDA6MDA6MDkuMzYwDQpUaGUgcmlkZXIgc2FpZCBKb3JkYW4gUm9hZCwgYnV0DQpRd2VuIGtlcHQgb25seSBBdXN0aW4gU3RhdGlvbi4NCg0KMw0KMDA6MDA6MDkuNDAwIC0tPiAwMDowMDoxMy41NjANClR3byBzdG9wcyBtYXRjaGVkLiBTZW50cnkgcmVjb3JkZWQgbm8gZXJyb3IuDQoNCjQNCjAwOjAwOjEzLjYwMCAtLT4gMDA6MDA6MTcuMDgwDQpUaGUgdXBkYXRlZCBhZ2VudCBjaGVja3MgdGhlIHN0b3ANCmxpc3QgZmlyc3QuIFdpdGhvdXQgYSBzdHJlZXQsDQoNCjUNCjAwOjAwOjE3LjEyMCAtLT4gMDA6MDA6MjAuNjAwDQppdCBhc2tzIHRoZSByaWRlciB0byBjaG9vc2UuDQpUaGlzIHR1cm4gdXNlcyB6ZXJvIHRva2Vucy4NCg0KNg0KMDA6MDA6MjAuNjQwIC0tPiAwMDowMDoyNy41NjANCkZvciBKb3JkYW4gUm9hZCB0byBUZXJtaW5hbCAxLCB0aGUgZ292ZXJubWVudA0KZmlsZSBsaXN0cyBISyQxNy44MC4gQ2l0eWJ1cyBsaXN0cyBISyQ0MC44MC4NCg0KNw0KMDA6MDA6MjcuNjAwIC0tPiAwMDowMDozMS4yNjANCk9ubHkgb25lIHNvdXJjZSBzaG93cyBhIGRyb3AgYmV0d2Vlbg0KQ2FudG9uIFJvYWQgYW5kIEpvcmRhbiBSb2FkLg0KDQo4DQowMDowMDozMS4zMDAgLS0+IDAwOjAwOjM0Ljk2MA0KRmFyZXN0ZXAgd2l0aGhvbGRzIHRoZSBzYXZpbmcuDQoNCjkNCjAwOjAwOjM1LjAwMCAtLT4gMDA6MDA6MzguOTYwDQpUaGUgbGFzdCBTZW50cnkgdG9vbCBzcGFuIHNob3dzIGFncmVlbWVudA0KYXQgc3RvcCAyMSBhbmQgYSBjb25mbGljdCBhdCBzdG9wIDIyLg0KDQoxMA0KMDA6MDA6MzkuMDAwIC0tPiAwMDowMDo0Mi45NjANClRoZSByZWNvcmRpbmcgYXQgbGVmdCBpcyBhIGJlbmNobWFyayB0cmFjZS4NCg0KMTENCjAwOjAwOjQzLjAwMCAtLT4gMDA6MDA6NDYuNjYwDQpPbiByb3V0ZSAyNjAgYm90aCB0YWJsZXMgbGlzdA0KSEskMTUuMTAgYXQgQmVsbGV2aWV3IERyaXZlDQoNCjEyDQowMDowMDo0Ni43MDAgLS0+IDAwOjAwOjUwLjM2MA0KYW5kIEhLJDkuNDAgYXQgUmVwdWxzZSBCYXkNCkJlYWNoLCBhIGRpZmZlcmVuY2Ugb2YgSEskNS43MC4NCg0KMTMNCjAwOjAwOjUwLjQwMCAtLT4gMDA6MDA6NTMuODAwDQpUd28gcm91bmRzIG9mIDIzIHF1ZXN0aW9ucyBwZXIgdmVyc2lvbg0KY3V0IHRva2VuIHVzZSBieSA2Mi4yIHBlcmNlbnQuDQoNCjE0DQowMDowMDo1My44NDAgLS0+IDAwOjAwOjU3LjI0MA0KTWVkaWFuIGR1cmF0aW9uIGZlbGwgZnJvbSAxLjExDQpzZWNvbmRzIHRvIDM4MiBtaWxsaXNlY29uZHMuDQoNCjE1DQowMDowMDo1Ny4yODAgLS0+IDAwOjAxOjAwLjY0MA0KU2VudHJ5IGNvdW50ZWQgODAgbW9kZWwgY2FsbHMsIDIyNiB0b29sDQpjYWxscyBhbmQgMTMsMjgwIHRva2VucyBhY3Jvc3MgOTIgcnVucy4NCg0KMTYNCjAwOjAxOjAwLjY4MCAtLT4gMDA6MDE6MDQuMDQwDQpUaGVzZSBhcmUgZGF0ZWQgbGlzdGluZ3MuIENoZWNrDQp0aGUgb3BlcmF0b3IgYmVmb3JlIHRyYXZlbC4NCg0K" srclang="en"></video>
+<div class="captionbar">
+<div id="words" aria-live="off"></div>
+<select id="cc" aria-label="Caption language">
+<option value="1">CC · English</option><option value="0">CC · 繁體中文</option><option value="-1">CC · Off</option>
+</select></div></div>
+<div class="links"><a href="Farestep-demo.mp4">Watch MP4 · 01:04</a><span>Captions <a href="Farestep.en.vtt" download>English</a><a href="Farestep.zh-Hant.vtt" lang="zh-Hant" download>繁體中文</a></span></div></div>
+</div>
+<section id="traces">
+<h2>Inside the Sentry traces</h2>
+<div class="evidence">
+<a class="card" href="sentry-runs.jpg" target="_blank" rel="noopener"><i>01 / Diagnosis</i><strong>Zero errors</strong><p>English and Chinese questions about the same ride triggered different numbers of tool calls.</p><small>Three runs ↗</small></a>
+<a class="card" href="sentry-before.jpg" target="_blank" rel="noopener"><i>02 / Before</i><strong>Jordan Road disappeared</strong><p>Qwen kept only “Austin Station” and asked the rider for a street they had already supplied.</p><small>Model response ↗</small></a>
+<a class="card" href="sentry-after.png" target="_blank" rel="noopener"><i>03 / After</i><strong>A conflict at stop 22</strong><p>With the stops identified first, the final tool surfaces HK$17.80 and HK$40.80. Farestep withholds the saving.</p><small>Tool result ↗</small></a>
+<a class="card" href="sentry-overview.jpg" target="_blank" rel="noopener"><i>04 / Both versions</i><strong>92 measured runs</strong><p>Two rounds per version across 23 questions used 80 model calls, 226 tool calls and 13,280 tokens.</p><small>AI Agents overview ↗</small></a>
+</div></section>
+</main>
+<footer class="wrap">
+<p>Independent prototype using <a href="https://huggingface.co/Qwen/Qwen3-0.6B-GGUF">Qwen3</a>, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and the <a href="https://github.com/getsentry/sentry-python">Sentry Python SDK</a>. The replay contains recorded SDK spans from public examples. Built with OpenAI Codex.</p>
+<p>Adult fares from the Hong Kong <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_14-routes-fares-xml">Transport Department</a> on 8 December 2026 and <a href="https://mobile.citybus.com.hk/nwp3/?f=1&amp;ds=A25&amp;dsmode=1&amp;l=1">Citybus</a> checks on 18–19 December. Check with the operator before travel. Data rights belong to the HKSAR Government and relevant organisations under the <a href="https://data.gov.hk/en/terms-and-conditions">DATA.GOV.HK terms</a>.</p>
+</footer>
+<script>const player=document.querySelector('video'), cc=document.getElementById('cc'), words=document.getElementById('words');
+const tracks=Array.from(player.textTracks);
+cc.value=/^zh/i.test(navigator.language)?'0':'1';
+function caption(){
+ const id=Number(cc.value);
+ const cue=tracks[id]?.activeCues?.[0]?.text;
+ const atStart=player.currentTime===0 || player.ended;
+ words.lang=tracks[id]?.language||'en';
+ words.textContent=id<0?'Farestep  /  01:04':(cue||((atStart&&!player.ended)?(id===0?'遲一站上機場巴士，真的能省 23 港元嗎？':'Would boarding one stop later save HK$23 on the airport bus?'):''));
+}
+function sync(){
+ const full=document.fullscreenElement===player || player.webkitDisplayingFullscreen;
+ tracks.forEach((t,i)=>{const want=i===Number(cc.value)?(full?'showing':'hidden'):'disabled';if(t.mode!==want)t.mode=want});
+ caption();
+}
+tracks.forEach(t=>t.addEventListener('cuechange',caption));
+player.textTracks.addEventListener('change',()=>{
+ const i=tracks.findIndex(t=>t.mode==='showing');
+ if(i>=0 && !document.fullscreenElement && !player.webkitDisplayingFullscreen){cc.value=String(i);sync()}
+});
+cc.onchange=sync;
+document.addEventListener('fullscreenchange',sync);
+['webkitbeginfullscreen','webkitendfullscreen','loadedmetadata'].forEach(e=>player.addEventListener(e,sync));
+['ended','seeked'].forEach(e=>player.addEventListener(e,caption));
+sync();
+</script>
+</body></html>

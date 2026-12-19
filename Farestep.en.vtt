@@ -1,0 +1,79 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.160
+Would boarding one stop later
+save HK$23 on the airport bus?
+
+2
+00:00:05.200 --> 00:00:09.360
+The rider said Jordan Road, but
+Qwen kept only Austin Station.
+
+3
+00:00:09.400 --> 00:00:13.560
+Two stops matched. Sentry recorded no error.
+
+4
+00:00:13.600 --> 00:00:17.080
+The updated agent checks the stop
+list first. Without a street,
+
+5
+00:00:17.120 --> 00:00:20.600
+it asks the rider to choose.
+This turn uses zero tokens.
+
+6
+00:00:20.640 --> 00:00:27.560
+For Jordan Road to Terminal 1, the government
+file lists HK$17.80. Citybus lists HK$40.80.
+
+7
+00:00:27.600 --> 00:00:31.260
+Only one source shows a drop between
+Canton Road and Jordan Road.
+
+8
+00:00:31.300 --> 00:00:34.960
+Farestep withholds the saving.
+
+9
+00:00:35.000 --> 00:00:38.960
+The last Sentry tool span shows agreement
+at stop 21 and a conflict at stop 22.
+
+10
+00:00:39.000 --> 00:00:42.960
+The recording at left is a benchmark trace.
+
+11
+00:00:43.000 --> 00:00:46.660
+On route 260 both tables list
+HK$15.10 at Belleview Drive
+
+12
+00:00:46.700 --> 00:00:50.360
+and HK$9.40 at Repulse Bay
+Beach, a difference of HK$5.70.
+
+13
+00:00:50.400 --> 00:00:53.800
+Two rounds of 23 questions per version
+cut token use by 62.2 percent.
+
+14
+00:00:53.840 --> 00:00:57.240
+Median duration fell from 1.11
+seconds to 382 milliseconds.
+
+15
+00:00:57.280 --> 00:01:00.640
+Sentry counted 80 model calls, 226 tool
+calls and 13,280 tokens across 92 runs.
+
+16
+00:01:00.680 --> 00:01:04.040
+These are dated listings. Check
+the operator before travel.
+
