@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf8f1"><meta name="referrer" content="no-referrer">
 <title>Farestep · One stop later on Hong Kong’s A25</title>
-<meta name="description" content="Watch a local fare agent check a HK$23 discrepancy. Inspect the Sentry SDK traces from 23 Hong Kong bus questions in English and Chinese.">
+<meta name="description" content="Replay a HK$23 discrepancy, trace two independent fixes, and inspect 192 recorded Sentry traces in English and Chinese.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23dc4829'/%3E%3Cpath d='M8 28V17Q8 9 16 9H28M8 20H22' stroke='white' stroke-width='4.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#132d38;font:17px/1.5 'Segoe UI Variable Text','Segoe UI',Arial,'Microsoft JhengHei',sans-serif}
@@ -37,7 +37,7 @@ footer{font-size:14px;color:#52676d;padding:16px 0 30px;border-top:1px solid #d5
 @media(max-width:970px){.grid{grid-template-columns:1fr;max-width:770px;padding:30px 0;gap:26px;margin:0 auto}.lead{max-width:620px}.evidence{grid-template-columns:repeat(2,1fr)}h1 br{display:none}h1{margin:18px 0}h1 b{white-space:normal}.cta{margin:18px 0 0}.small{display:inline-block;margin:0 0 0 14px}}
 @media(max-width:610px){.top{padding:13px 0;gap:10px}.logo{font-size:22px;gap:7px}.logo svg{width:32px;height:32px}nav{font-size:13px;gap:13px}nav a:first-child{display:none}.kicker{font-size:12px}
 .grid{padding:23px 0 27px;gap:20px}h1{font-size:41px}.cta{font-size:16px;margin-top:15px;padding:10px 16px}.small{display:block;margin:8px 0 0}.evidence{grid-template-columns:1fr;gap:10px}.card{padding:15px 16px;gap:5px}.links{font-size:13px;gap:7px}#words{min-height:62px}.links span{gap:10px}section{padding:23px 0}}
-</style>
+@media(max-width:650px){nav a:nth-child(2){display:none}} .grid>*{min-width:0}</style>
 </head><body>
 <header><div class="top wrap"><div class="logo">
       <svg width="39" height="39" viewBox="0 0 42 42" aria-hidden="true">
@@ -46,14 +46,14 @@ footer{font-size:14px;color:#52676d;padding:16px 0 30px;border-top:1px solid #d5
         <g fill="#fffaf0"><circle cx="12" cy="31" r="3.5"/><circle cx="31" cy="11" r="3.5"/><circle cx="25" cy="22" r="3.5"/></g>
       </svg>Farestep
     </div>
-<nav aria-label="Demo navigation"><a href="#traces">Sentry screenshots</a><a href="Farestep.html">Trace lab ↗</a><a href="Farestep.html#zh" lang="zh-Hant">中文回放</a></nav></div></header>
+<nav aria-label="Demo navigation"><a href="#traces">Sentry screenshots</a><a href="Farestep.html">Original 23 questions ↗</a><a href="switches.html#zh" lang="zh-Hant">中文回放</a></nav></div></header>
 <main class="wrap">
 <div class="grid">
 <div><div class="kicker"><span class="route">A25</span>Hong Kong · Airport bound</div>
 <h1>One stop later.<br> <b>HK$23 less?</b></h1>
-<p class="lead">Two bus stops share the name Austin Station. Watch a local AI agent lose a street name, recover it and find two different fares for the same trip.</p>
-<a class="cta" href="Farestep.html">Explore all 23 questions <span aria-hidden="true">→</span></a>
-<p class="small">Recorded runs · English / 繁體中文 · No login</p></div>
+<p class="lead">Two lists put the same fare drop one stop apart. Switch two fixes on and off to see why a Hong Kong bus agent needs to question both HK$23 and zero.</p>
+<a class="cta" href="switches.html">Try the two fixes <span aria-hidden="true">→</span></a>
+<p class="small">192 recorded runs · English / 繁體中文 · No login</p></div>
 <div><div class="film"><video class="demo" aria-label="Farestep screen recording" preload="metadata" controls playsinline poster="cover.png">
 <source src="Farestep-demo.mp4" type="video/mp4">
 <track label="繁體中文" kind="subtitles" src="data:text/vtt;base64,V0VCVlRUDQoNCjENCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDUuMTYwDQrpgbLkuIDnq5nkuIrmqZ/loLTlt7Tlo6vvvIznnJ/nmoTog73nnIEgMjMg5riv5YWD5ZeO77yfDQoNCjINCjAwOjAwOjA1LjIwMCAtLT4gMDA6MDA6MDkuMzYwDQrljp/lj6Xlr6vkuobkvZDmlabpgZPvvIzmqKHlnovljbvlj6rkv53nlZnjgIzmn6/lo6vnlLjnq5njgI3jgIINCg0KMw0KMDA6MDA6MDkuNDAwIC0tPiAwMDowMDoxMy41NjANCuacieWFqeWAi+i7iuermeespuWQiO+8jFNlbnRyeSDpoa/npLrpm7bpjK/oqqTjgIINCg0KNA0KMDA6MDA6MTMuNjAwIC0tPiAwMDowMDoxNy4wODANCuS/ruW+qeeJiOWFiOafpeermeihqOOAguaykuacieWvq+ihl+mBk+aZguWFiOiri+S5mOWuoumBuOerme+8jA0KDQo1DQowMDowMDoxNy4xMjAgLS0+IDAwOjAwOjIwLjYwMA0K6YCZ5LiA5q2l5LiN5raI6ICX5qih5Z6LIHRva2Vu44CCDQoNCjYNCjAwOjAwOjIwLjY0MCAtLT4gMDA6MDA6MjQuMDgwDQrlvp7kvZDmlabpgZPliLDmqZ/loLTkuIDomZ/lrqLpgYvlpKfmqJPvvIwNCg0KNw0KMDA6MDA6MjQuMTIwIC0tPiAwMDowMDoyNy41NjANCuaUv+W6nOaqlOahiOWIlyAxNy44MCDmuK/lhYPvvIzln47lt7TliYfliJcgNDAuODAg5riv5YWD44CCDQoNCjgNCjAwOjAwOjI3LjYwMCAtLT4gMDA6MDA6MzQuOTYwDQrlj6rmnInkuIDku73os4fmlpnpoa/npLrnlLHlu6PmnbHpgZPliLDkvZDmlabpgZPmnIPmuJvlg7nvvIzlm6DmraTkuI3mib/oq77og73nnIHpjKLjgIINCg0KOQ0KMDA6MDA6MzUuMDAwIC0tPiAwMDowMDozOC45NjANCuWcqOmAmeaineWfuua6lua4rOippueahCBTZW50cnkg6L+96Lmk5Lit77yMDQoNCjEwDQowMDowMDozOS4wMDAgLS0+IDAwOjAwOjQyLjk2MA0K5qC45YO55bel5YW36aGv56S656ysIDIxIOermeS4gOiHtO+8jOesrCAyMiDnq5nmnInlh7rlhaXjgIINCg0KMTENCjAwOjAwOjQzLjAwMCAtLT4gMDA6MDA6NDYuNjYwDQoyNjAg6Lev6bqX5pmv6YGT56uZIDE1LjEwIOa4r+WFg+OAgea3uuawtOeBo+a1t+eBmOermSA5LjQwIOa4r+WFg++8jA0KDQoxMg0KMDA6MDA6NDYuNzAwIC0tPiAwMDowMDo1MC4zNjANCuWFqeS7veizh+aWmeS4gOiHtO+8jOW3rumhjeeCuiA1LjcwIOa4r+WFg+OAgg0KDQoxMw0KMDA6MDA6NTAuNDAwIC0tPiAwMDowMDo1My44MDANCuaWsOiIiueJiOacrOWQhOi3keWFqei8qu+8jOavj+i8qiAyMyDpoYzjgIJ0b2tlbiDmuJvlsJEgNjIuMiXvvIwNCg0KMTQNCjAwOjAwOjUzLjg0MCAtLT4gMDA6MDA6NTcuMjQwDQrogJfmmYLkuK3kvY3mlbjnlLEgMS4xMSDnp5LpmY3oh7MgMzgyIOavq+enkuOAgg0KDQoxNQ0KMDA6MDA6NTcuMjgwIC0tPiAwMDowMTowMC42NDANCjkyIOasoeWft+ihjOWFseaciSA4MCDmrKHmqKHlnovoqr/nlKjjgIEyMjYg5qyh5bel5YW36Kq/55So44CBMTMsMjgwIOWAiyB0b2tlbuOAgg0KDQoxNg0KMDA6MDE6MDAuNjgwIC0tPiAwMDowMTowNC4wNDANCuelqOWDueS+huiHquWumuacn+izh+aWme+8jOWHuueZvOWJjeiri+WQkeeHn+i+puWVhueiuuiqjeOAgg0KDQo=" srclang="zh-Hant">
@@ -66,7 +66,10 @@ footer{font-size:14px;color:#52676d;padding:16px 0 30px;border-top:1px solid #d5
 <div class="links"><a href="Farestep-demo.mp4">Watch MP4 · 01:04</a><span>Captions <a href="Farestep.en.vtt" download>English</a><a href="Farestep.zh-Hant.vtt" lang="zh-Hant" download>繁體中文</a></span></div></div>
 </div>
 <section id="traces">
-<h2>Inside the Sentry traces</h2>
+<h2>The A25 test · 64 runs, zero exceptions</h2>
+<p style="margin:0 0 20px;max-width:790px">The stop fix alone produced eight disputed HK$23 drops and eight disputed zeros. With both fixes, the agent withheld all 16. <a href="switches.html#a25-21-25-en.grounded">Compare the same question</a> or enlarge the Sentry table below.</p>
+<a href="sentry-switches.jpg" rel="noopener" target="_blank"><img src="sentry-switches.jpg" loading="lazy" style="display:block;width:100%;border-radius:12px;border:1px solid #d5dbd4" alt="Sentry Explore shows 16 blocked comparisons and eight each of zero and HK$23 differences on A25 across four settings."></a>
+<h2 style="margin-top:36px">The original investigation</h2><p style="margin:0 0 18px"><a href="Farestep.html">Explore all 23 original questions and their traces →</a></p>
 <div class="evidence">
 <a class="card" href="sentry-runs.jpg" target="_blank" rel="noopener"><i>01 / Diagnosis</i><strong>Zero errors</strong><p>English and Chinese questions about the same ride triggered different numbers of tool calls.</p><small>Three runs ↗</small></a>
 <a class="card" href="sentry-before.jpg" target="_blank" rel="noopener"><i>02 / Before</i><strong>Jordan Road disappeared</strong><p>Qwen kept only “Austin Station” and asked the rider for a street they had already supplied.</p><small>Model response ↗</small></a>
